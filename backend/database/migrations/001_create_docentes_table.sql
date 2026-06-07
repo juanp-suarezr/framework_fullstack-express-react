@@ -1,0 +1,13 @@
+-- Crear tabla docentes (la BD ya fue creada)
+CREATE TABLE IF NOT EXISTS `docentes` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    `nombre` VARCHAR(120) NOT NULL,
+    `correo` VARCHAR(160) NOT NULL UNIQUE,
+    `telefono` VARCHAR(30) DEFAULT '',
+    `titulo` VARCHAR(120) DEFAULT '',
+    `areaAcademica` VARCHAR(120) DEFAULT '',
+    `dedicacion` VARCHAR(60) DEFAULT '',
+    `aniosExperiencia` INT UNSIGNED NOT NULL DEFAULT 0,
+    `createdAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `updatedAt` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

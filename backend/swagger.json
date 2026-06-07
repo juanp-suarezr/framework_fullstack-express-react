@@ -1,0 +1,361 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Sistema de Gestión de Docentes API",
+    "description": "API REST para la gestión de información de docentes",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3001",
+      "description": "Servidor de desarrollo"
+    }
+  ],
+  "paths": {
+    "/docentes": {
+      "get": {
+        "summary": "Obtener todos los docentes",
+        "description": "Retorna una lista con todos los docentes registrados",
+        "responses": {
+          "200": {
+            "description": "Lista de docentes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Docente"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Crear un nuevo docente",
+        "description": "Registra un nuevo docente en la base de datos",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocenteInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Docente creado exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Docente"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error de validación - campos requeridos faltantes o inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/docentes/{id}": {
+      "get": {
+        "summary": "Obtener un docente por ID",
+        "description": "Retorna un docente específico según su ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID del docente",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Docente encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Docente"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Docente no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Actualizar un docente",
+        "description": "Actualiza los datos de un docente existente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID del docente a actualizar",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocenteInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Docente actualizado exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessMessage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error de validación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Docente no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Eliminar un docente",
+        "description": "Elimina un docente de la base de datos",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID del docente a eliminar",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Docente eliminado exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessMessage"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Docente no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error interno del servidor",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Docente": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Identificador único del docente"
+          },
+          "nombre": {
+            "type": "string",
+            "description": "Nombre completo del docente"
+          },
+          "correo": {
+            "type": "string",
+            "format": "email",
+            "description": "Correo electrónico del docente"
+          },
+          "telefono": {
+            "type": "string",
+            "description": "Número de teléfono"
+          },
+          "titulo": {
+            "type": "string",
+            "description": "Título académico"
+          },
+          "areaAcademica": {
+            "type": "string",
+            "description": "Área académica"
+          },
+          "dedicacion": {
+            "type": "string",
+            "description": "Tipo de dedicación",
+            "enum": ["Tiempo completo", "Medio tiempo", "Cátedra"]
+          },
+          "aniosExperiencia": {
+            "type": "integer",
+            "description": "Años de experiencia"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Fecha de creación del registro"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Fecha de última actualización"
+          }
+        }
+      },
+      "DocenteInput": {
+        "type": "object",
+        "required": ["nombre", "correo", "telefono", "titulo", "areaAcademica", "dedicacion", "aniosExperiencia"],
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "example": "María González"
+          },
+          "correo": {
+            "type": "string",
+            "format": "email",
+            "example": "maria.gonzalez@universidad.edu"
+          },
+          "telefono": {
+            "type": "string",
+            "example": "3001234567"
+          },
+          "titulo": {
+            "type": "string",
+            "example": "Licenciatura en Matemáticas"
+          },
+          "areaAcademica": {
+            "type": "string",
+            "example": "Ciencias Básicas"
+          },
+          "dedicacion": {
+            "type": "string",
+            "enum": ["Tiempo completo", "Medio tiempo", "Cátedra"]
+          },
+          "aniosExperiencia": {
+            "type": "integer",
+            "minimum": 0,
+            "example": 12
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "SuccessMessage": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
