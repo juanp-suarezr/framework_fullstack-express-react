@@ -2,6 +2,8 @@
 
 Aplicación fullstack para gestión de docentes con Node.js/Express + React.
 
+![alt text](image.png)
+
 ## Estructura
 
 ```
@@ -26,11 +28,42 @@ npm run api-docs  # http://localhost:3001/api-docs/
 
 ## Frontend
 
+### Requisitos
+
+- Node.js >= 18.x
+- Backend corriendo en `http://localhost:3001`
+
+### Instalación
+
 ```bash
 cd frontend
 npm install
-npm run dev    # http://localhost:5173 (Vite/React)
 ```
+
+### Variables de entorno
+
+No requiere variables de entorno adicionales. El proxy de Vite redirige `/docentes` automáticamente al backend en desarrollo.
+
+### Desarrollo
+
+```bash
+npm run dev    # http://localhost:5173
+```
+
+### Producción
+
+```bash
+npm run build
+npm run preview
+```
+
+### Stack
+
+- Vite + React
+- Tailwind CSS v4
+- React Hook Form
+- Axios
+- SweetAlert2
 
 ## Docker
 
@@ -49,7 +82,7 @@ docker compose up -d
 ## Tech Stack
 
 - **Backend**: Node.js, Express, MySQL2, Swagger
-- **Frontend**: React (por implementar)
+- **Frontend**: Vite, React, Tailwind CSS, React Hook Form, Axios, SweetAlert2
 - **Base de datos**: MySQL 8.0
 
 ## Endpoints
