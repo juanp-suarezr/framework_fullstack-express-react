@@ -1,8 +1,0 @@
-file 'C:/Users/juanc/Documents/INGENIERIA CIENCIA DE DATOS IBERO/FRAMEWORKS - FULLSTACK/Framwork Fullstack React - node/video-studio/_build_tmp/scene_01.mp4'
-file 'C:/Users/juanc/Documents/INGENIERIA CIENCIA DE DATOS IBERO/FRAMEWORKS - FULLSTACK/Framwork Fullstack React - node/video-studio/_build_tmp/scene_02.mp4'
-file 'C:/Users/juanc/Documents/INGENIERIA CIENCIA DE DATOS IBERO/FRAMEWORKS - FULLSTACK/Framwork Fullstack React - node/video-studio/_build_tmp/scene_03.mp4'
-file 'C:/Users/juanc/Documents/INGENIERIA CIENCIA DE DATOS IBERO/FRAMEWORKS - FULLSTACK/Framwork Fullstack React - node/video-studio/_build_tmp/scene_04.mp4'
-file 'C:/Users/juanc/Documents/INGENIERIA CIENCIA DE DATOS IBERO/FRAMEWORKS - FULLSTACK/Framwork Fullstack React - node/video-studio/_build_tmp/scene_05.mp4'
-file 'C:/Users/juanc/Documents/INGENIERIA CIENCIA DE DATOS IBERO/FRAMEWORKS - FULLSTACK/Framwork Fullstack React - node/video-studio/_build_tmp/scene_06.mp4'
-file 'C:/Users/juanc/Documents/INGENIERIA CIENCIA DE DATOS IBERO/FRAMEWORKS - FULLSTACK/Framwork Fullstack React - node/video-studio/_build_tmp/scene_07.mp4'
-file 'C:/Users/juanc/Documents/INGENIERIA CIENCIA DE DATOS IBERO/FRAMEWORKS - FULLSTACK/Framwork Fullstack React - node/video-studio/_build_tmp/scene_08.mp4'
