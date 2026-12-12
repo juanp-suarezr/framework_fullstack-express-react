@@ -135,6 +135,41 @@ function renderDemoSceneClip(audioWav, totalDurationSec, outMp4) {
   runFfmpeg(args);
 }
 
+function mixBackgroundMusic(videoWithVoicePath, finalPath, totalSec) {
+  const bgMusic = findAudioFile('background_music');
+  if (!bgMusic) {
+    fs.copyFileSync(videoWithVoicePath, finalPath);
+    return false;
+  }
+
+  const fadeOutStart = Math.max(1.0, totalSec - 3.5).toFixed(2);
+  // Mix normalized voice + gentle sidechain-ducked background music so voice is always crystal clear
+  const filterComplex = [
+    `[0:a]asplit=2[v_main][v_sc]`,
+    `[1:a]atrim=0:${totalSec.toFixed(3)},asetpts=PTS-STARTPTS,volume=0.14,afade=t=in:st=0:d=2.2,afade=t=out:st=${fadeOutStart}:d=3.5[bg_pre]`,
+    `[bg_pre][v_sc]sidechaincompress=threshold=0.03:ratio=4:attack=25:release=350[bg_ducked]`,
+    `[v_main][bg_ducked]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,alimiter=limit=0.95[aout]`,
+  ].join(';');
+
+  runFfmpeg([
+    '-i', videoWithVoicePath,
+    '-stream_loop', '-1',
+    '-i', bgMusic,
+    '-filter_complex', filterComplex,
+    '-map', '0:v',
+    '-map', '[aout]',
+    '-c:v', 'copy',
+    '-c:a', 'aac',
+    '-b:a', '192k',
+    '-ar', '48000',
+    '-ac', '2',
+    '-shortest',
+    '-movflags', '+faststart',
+    finalPath,
+  ]);
+  return true;
+}
+
 function buildSceneByScene(config) {
   const missing = [];
   const sceneEntries = config.scenes.map((scene) => {
@@ -173,17 +208,19 @@ function buildSceneByScene(config) {
     'utf-8'
   );
 
-  const finalPath = path.join(OUTPUT_DIR, 'presentacion_sistema_docentes.mp4');
+  const voiceOnlyMp4 = path.join(TMP_DIR, 'concat_voice_only.mp4');
   runFfmpeg([
     '-f', 'concat',
     '-safe', '0',
     '-i', concatListPath,
     '-c', 'copy',
-    '-movflags', '+faststart',
-    finalPath,
+    voiceOnlyMp4,
   ]);
 
-  return { finalPath, totalSeconds: Number(totalSec.toFixed(1)), mode: 'scenes' };
+  const finalPath = path.join(OUTPUT_DIR, 'presentacion_sistema_docentes.mp4');
+  const hasMusic = mixBackgroundMusic(voiceOnlyMp4, finalPath, totalSec);
+
+  return { finalPath, totalSeconds: Number(totalSec.toFixed(1)), mode: 'scenes', hasMusic };
 }
 
 function buildFromSingleAudio(config, fullAudioPath) {
