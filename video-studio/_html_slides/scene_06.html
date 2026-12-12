@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, initial-scale=1.0" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #070b14;
+    color: #f1f5f9;
+  }
+  .canvas {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    padding: 56px 76px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+      radial-gradient(circle at 12% 14%, rgba(99, 102, 241, 0.22), transparent 42%),
+      radial-gradient(circle at 88% 82%, rgba(168, 85, 247, 0.20), transparent 44%),
+      linear-gradient(145deg, #070b14 0%, #0f172a 55%, #111827 100%);
+  }
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+  .topbar, .content, .footer { position: relative; z-index: 2; }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.14);
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    color: #c7d2fe;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    box-shadow: 0 0 14px rgba(129, 140, 248, 0.9);
+  }
+  .section-tag {
+    font-size: 19px;
+    color: #94a3b8;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .title {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    background: linear-gradient(90deg, #ffffff 0%, #c7d2fe 55%, #e9d5ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 14px;
+  }
+  .subtitle {
+    font-size: 24px;
+    color: #94a3b8;
+    line-height: 1.45;
+    margin-bottom: 34px;
+  }
+  .card {
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 22px;
+    padding: 28px 30px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .code-window {
+    background: #0b1120;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 20px;
+    background: #131c31;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    font-size: 17px;
+    color: #cbd5e1;
+    font-weight: 600;
+  }
+  .mac-dots { display: flex; gap: 8px; }
+  .mac-dots span { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .mac-dots .r { background: #ef4444; }
+  .mac-dots .y { background: #f59e0b; }
+  .mac-dots .g { background: #22c55e; }
+  pre {
+    padding: 22px 24px;
+    font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+    font-size: 18.5px;
+    line-height: 1.55;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+  }
+  .kw { color: #c084fc; font-weight: 600; }
+  .fn { color: #60a5fa; }
+  .str { color: #4ade80; }
+  .cm { color: #64748b; font-style: italic; }
+  .num { color: #fbbf24; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .badge-indigo { background: rgba(99, 102, 241, 0.18); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.4); }
+  .badge-emerald { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+  .badge-amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+  .badge-rose { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+  .badge-sky { background: rgba(14, 165, 233, 0.16); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.4); }
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 22px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    font-size: 18px;
+    color: #94a3b8;
+  }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .progress-dot {
+    width: 34px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.22);
+  }
+  .progress-dot.active {
+    width: 56px;
+    background: linear-gradient(90deg, #6366f1, #a855f7);
+  }
+  .progress-dot.done {
+    background: rgba(129, 140, 248, 0.55);
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="grid-overlay"></div>
+    <div class="topbar">
+      <div class="brand-pill"><span class="dot"></span>Sistema de Gestión de Docentes · Fullstack React + Node.js</div>
+      <div class="section-tag">06 · FRONTEND REACT 19 + TAILWIND V4</div>
+    </div>
+    <div class="content">
+    <div class="title">Componentes React, Validación y Experiencia de Usuario</div>
+    <div class="subtitle">Arquitectura reactiva limpia con <code>App.jsx</code>, <code>DocenteForm.jsx</code> y <code>DocenteList.jsx</code></div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;">
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div class="code-window">
+          <div class="code-header">
+            <div class="mac-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+            <span>Frontend/src/App.jsx — Coordinación de Estado</span>
+          </div>
+          <pre style="font-size:17.5px;line-height:1.52;"><span class="kw">const</span> [refreshKey, setRefreshKey] = <span class="fn">useState</span>(<span class="num">0</span>);
+<span class="kw">const</span> [editingDocente, setEditingDocente] = <span class="fn">useState</span>(<span class="kw">null</span>);
+
+<span class="kw">const</span> handleSaved = <span class="fn">useCallback</span>((action) =&gt; {
+  <span class="fn">setEditingDocente</span>(<span class="kw">null</span>);
+  <span class="kw">if</span> (action !== <span class="str">'cancel'</span>) <span class="fn">setRefreshKey</span>((k) =&gt; k + <span class="num">1</span>);
+}, []);
+
+&lt;<span class="fn">DocenteForm</span> docente={editingDocente} onSaved={handleSaved} /&gt;
+&lt;<span class="fn">DocenteList</span> refreshKey={refreshKey} onEdit={setEditingDocente} /&gt;</pre>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="card" style="padding:20px;">
+            <div class="badge badge-sky" style="margin-bottom:10px;">React Hook Form</div>
+            <div style="font-size:17px;color:#cbd5e1;line-height:1.45;">Validación en modo <code>onTouched</code>: nombre (min 3), regex de correo y teléfono, experiencia ≥ 0.</div>
+          </div>
+          <div class="card" style="padding:20px;">
+            <div class="badge badge-rose" style="margin-bottom:10px;">Axios + SweetAlert2</div>
+            <div style="font-size:17px;color:#cbd5e1;line-height:1.45;">Consumo limpio de <code>/docentes</code> con alertas modales de éxito, error y confirmación de borrado.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-window">
+        <div class="code-header">
+          <div class="mac-dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+          <span>Frontend/src/DocenteForm.jsx — Crear y Editar en un Componente</span>
+        </div>
+        <pre style="font-size:17.5px;line-height:1.54;"><span class="kw">const</span> isEditing = <span class="fn">Boolean</span>(docente);
+
+<span class="kw">const</span> onSubmit = <span class="kw">async</span> (data) =&gt; {
+  <span class="kw">const</span> payload = { ...data, aniosExperiencia: <span class="fn">Number</span>(data.aniosExperiencia) };
+
+  <span class="kw">if</span> (isEditing) {
+    <span class="kw">await</span> axios.<span class="fn">put</span>(`/docentes/${docente.id}`, payload);
+    <span class="kw">await</span> Swal.<span class="fn">fire</span>({ icon: <span class="str">'success'</span>, title: <span class="str">'Docente actualizado'</span> });
+    <span class="fn">onSaved</span>(<span class="str">'updated'</span>);
+  } <span class="kw">else</span> {
+    <span class="kw">const</span> res = <span class="kw">await</span> axios.<span class="fn">post</span>(<span class="str">'/docentes'</span>, payload);
+    <span class="kw">await</span> Swal.<span class="fn">fire</span>({
+      icon: <span class="str">'success'</span>,
+      title: <span class="str">'Registro exitoso'</span>,
+      text: `"${res.data.nombre}" creado (ID: ${res.data.id})`
+    });
+    <span class="fn">onSaved</span>(<span class="str">'created'</span>, res.data);
+  }
+};</pre>
+      </div>
+    </div>
+  </div>
+    <div class="footer">
+      <div>Frameworks Fullstack · React 19 · Express 5 · MySQL 8 · Docker · Swagger</div>
+      <div class="progress-wrap">
+        <span class="progress-dot done"></span><span class="progress-dot done"></span><span class="progress-dot done"></span><span class="progress-dot done"></span><span class="progress-dot done"></span><span class="progress-dot active"></span><span class="progress-dot "></span><span class="progress-dot "></span>
+        <span style="margin-left:10px;font-weight:700;color:#e2e8f0;">6 / 8</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
